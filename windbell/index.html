@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#483123">
+<title>风铃物语 · 初见风铃村</title>
+<link rel="icon" href="assets/hero.png">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/village.webp" as="image">
+</head>
+<body>
+<main id="game">
+  <div id="world">
+    <div id="ground"></div>
+    <div id="path"></div>
+    <div id="cast"></div>
+    <div id="hero" class="actor">
+      <div class="aura"></div>
+      <div class="figure"><img class="sprite" src="assets/hero.png" alt="小枫"></div>
+      <div class="playerTag"><span>小枫</span><i></i></div>
+    </div>
+  </div>
+  <div id="shade"></div>
+  <canvas id="air"></canvas>
+  <div id="hud">
+    <button class="profile" data-act="hero" aria-label="角色属性">
+      <div class="vitals">
+        <div class="name">小枫 <span class="profession">见习冒险家</span></div>
+        <div class="bar hp"><i id="life"></i><span id="hpText"></span></div>
+        <div class="bar xp"><i id="exp"></i><span id="xpText"></span></div>
+      </div>
+      <div class="portrait"><div><img src="assets/hero.png" alt=""></div></div>
+      <div class="level" id="level"></div>
+    </button>
+    <div class="wallet">
+      <button data-act="bag"><img src="assets/icons/coin.png" alt="金币"><span id="gold"></span></button>
+      <button data-act="bag"><img src="assets/icons/gem.png" alt="晶石"><span id="gems"></span></button>
+    </div>
+    <button id="settings" class="brass" data-act="settings" aria-label="设置">
+      <svg viewBox="0 0 24 24" width="72%" fill="#fff2c9" stroke="#492e17" stroke-width=".8"><path fill-rule="evenodd" d="M10 1h4l.7 3 1.9.8 2.7-1.6 2.7 3-1.6 2.6.7 1.7 2.4.6v3.7l-2.8.5-.9 1.7 1.5 2.5-3.1 2.7-2.5-1.6-1.6.6-.6 2.3H9.8l-.6-2.8-1.8-.8-2.5 1.4-2.7-2.9 1.5-2.6L3 14l-2.5-.6V9.8L3.3 9l.8-1.7-1.4-2.6 3-2.5L8.2 4l1.4-.6z M12 7.9a4.1 4.1 0 1 0 .01 8.2A4.1 4.1 0 0 0 12 7.9"/></svg>
+    </button>
+    <button id="radar" data-act="map" aria-label="区域地图">
+      <div id="compass"><div id="mini"></div></div>
+      <b>N</b><div id="place"></div>
+    </button>
+    <button id="tracker" data-act="track">
+      <img src="assets/icons/scroll.png" alt="">
+      <span class="goal"><strong id="title"></strong><span id="objective"></span></span>
+      <i><svg viewBox="0 0 32 32"><path d="M4 15 28 4 18 29l-3-11z" fill="#ffe08a" stroke="#502b12" stroke-width="1.5"/><path d="m28 4-13 14 3 11z" fill="#ffb437"/></svg></i>
+    </button>
+    <div id="toast" role="status"></div>
+    <button id="route" data-act="stop">自动寻路中 <span>×</span></button>
+    <div id="pad"><div id="stick"><i></i><i></i><i></i><i></i><div id="thumb"></div></div></div>
+    <nav id="dock">
+      <button data-act="hero"><img src="assets/icons/hero.png" alt=""><span>角色</span></button>
+      <button data-act="bag"><img src="assets/icons/bag.png" alt=""><span>背包</span></button>
+      <button data-act="journal"><img src="assets/icons/journal.png" alt=""><span>任务</span></button>
+      <button data-act="map"><img src="assets/icons/map.png" alt=""><span>地图</span></button>
+    </nav>
+    <div id="actions">
+      <button class="brass" id="medicine" data-act="heal" aria-label="使用药水"><img src="assets/icons/potion.png" alt=""><b id="count"></b></button>
+      <button class="brass" id="dash" data-act="dash" aria-label="冲刺"><img src="assets/icons/boots.png" alt=""><b></b></button>
+      <button class="brass" id="attack" data-act="action" aria-label="攻击或互动"><img src="assets/icons/sword.png" alt=""></button>
+    </div>
+  </div>
+  <div id="fade"></div>
+  <div id="modal" hidden><section id="paper" role="dialog" aria-modal="true"></section></div>
+</main>
+<script src="audio.js"></script><script src="game.js"></script>
+</body>
+</html>
