@@ -1,0 +1,175 @@
+/* The hall shares the global wallet, inventory and dialog styles. */
+.shop {
+  --hall-edge:#536688;
+  --hall-glow:#ffdc87;
+  --hall-pale:#bbcceb;
+  --hall-ink:#0f192f;
+  display:grid;
+  gap:8px;
+  padding:3px 2px 12px;
+  font:600 13px/1.35 "Trebuchet MS","PingFang SC","Microsoft YaHei",sans-serif;
+  color:#edf4ff;
+  text-align:left;
+  container-type:inline-size;
+}
+.shop * {box-sizing:border-box}
+.shop img {display:block;object-fit:contain;pointer-events:none}
+.shop button {
+  cursor:pointer;
+  color:inherit;
+  background:none;
+  border:none;
+  font:inherit;
+  padding:0;
+  margin:0;
+  text-align:center;
+  text-shadow:0 1px 3px #090e22;
+  transition:filter .14s,transform .12s;
+}
+.shop button:active:not(:disabled) {transform:translateY(1px) scale(.97);filter:brightness(1.25)}
+.shop button:disabled {opacity:.68;cursor:default;filter:grayscale(.75)}
+.shop button:focus-visible {outline:2px solid #ffef9b}
+.shop small,.shop .hallHint {display:block;color:var(--hall-pale);font-size:12px;font-weight:500;line-height:1.5}
+.shop .hallBanner,.shop .hallPromo,.shop .hallCard,.shop .hallRow {
+  position:relative;display:flex;align-items:center;gap:9px;
+  border:1px solid var(--hall-edge);
+  padding:8px 10px;border-radius:10px;
+  background:linear-gradient(120deg,#263a61,#172340 75%);
+}
+.shop .hallBanner {
+  gap:10px;
+  border-color:#bc9357;
+  background:
+    radial-gradient(ellipse at 0 75%,#8a6ac357,transparent 50%),
+    repeating-linear-gradient(119deg,transparent 0 19px,#b69bff09 20px 21px),
+    linear-gradient(120deg,#47295b,#273766 58%,#162342);
+  box-shadow:inset 0 0 0 2px #130f29,inset 0 0 0 3px #d5b87936;
+}
+.shop .hallCrown {width:54px;height:53px;filter:drop-shadow(0 2px 1px #07071a) drop-shadow(0 0 7px #ffc73470)}
+.shop .hallProgress,.shop .hallPromo>div,.shop .hallCard>div {flex:1;min-width:0}
+.shop .hallProgress>div {display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.shop .hallProgress strong {
+  color:#ffe792;font:bold italic 22px/1.15 Georgia,serif;white-space:nowrap;
+  text-shadow:0 2px #763721,0 0 6px #ffc05f6b;
+}
+.shop .hallProgress small {color:#fff0d8;font:bold 12px/1.2 Arial,sans-serif;white-space:nowrap}
+.shop .hallProgress>span {
+  display:block;height:10px;margin-top:5px;
+  background:#0b0f25;
+  border:1px solid #847390;
+  padding:1px;border-radius:9px;
+}
+.shop .hallProgress>span>b {display:block;height:100%;border-radius:5px;background:linear-gradient(#fff6b4,#fcbb36 53%,#f0832b);box-shadow:0 0 6px #ffc64a80}
+.shop .hallGold,.shop .hallNavy {
+  position:relative;min-height:34px;flex:none;
+  padding:5px 11px;
+  border:1px solid #ffed9b;
+  border-radius:7px;
+  color:#593214;
+  font-weight:900;
+  background:linear-gradient(#ffef9d,#ffc956 47%,#ffb443 51%,#ffcf6e 99%);
+  box-shadow:inset 0 -2px #bc6927,0 0 0 1px #61391c,0 2px 3px #030a2094;
+  text-shadow:0 1px #fff3ab99;
+}
+.shop .hallNavy {background:linear-gradient(#45629c,#253762);color:#ffdda0;text-shadow:0 1px #0b0924;border-color:#c2a876;box-shadow:inset 0 -2px #19254e}
+.shop .hallFull {display:block;width:100%;font-size:14px;min-height:39px}
+.shop .hallTabs {display:flex;background:#0d152d;border-radius:8px;border:1px solid #415174;overflow:hidden}
+.shop .hallTabs button {
+  flex:1;min-height:36px;color:#bfcae7;
+  position:relative;letter-spacing:.4px;font-size:14px;font-weight:700;
+}
+.shop .hallTabs .hallSelected {color:#ffe7a9;background:linear-gradient(#304770,#314374 72%,#725c4a);box-shadow:inset 0 -2px #ffcb63}
+.shop .hallTabs i {display:inline-block;width:8px;height:8px;margin:0 -8px 10px 2px;border-radius:50%;background:#ff5150;border:1px solid #ffd1a3;box-shadow:0 0 7px #f64047b5}
+.shop .hallPromo {
+  padding:6px 10px;
+  border-color:#bc7641;
+  background:radial-gradient(circle at 9% 50%,#f5b53944,transparent 21%),linear-gradient(110deg,#632837,#62303f 54%,#332640);
+}
+.shop .hallPromo b,.shop .hallCard b {font-size:14px;color:var(--hall-glow)}
+.shop .hallPromo small {color:#ffdece}
+.shop .hallPromo>img,.shop .hallCard>img {width:46px;height:46px;filter:drop-shadow(0 2px 3px #120919a8)}
+.shop .hallNote {
+  color:#a2eeec;
+  text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.shop .hallNote:before,.shop .hallNote:after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#76c5dc8c)}
+.shop .hallNote:after {transform:rotate(180deg)}
+.shop .hallTwo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shop .hallBulk {
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:7px 4px;border-radius:8px;
+  color:#fff2bd;font-size:14px;font-weight:800;
+  border:1px solid #a47cce;
+  background:radial-gradient(circle at 20% 30%,#a254de56,transparent 42%),linear-gradient(#49316e,#332052);
+  box-shadow:inset 0 1px #fff6e52b,inset 0 -2px #160c3a;
+}
+.shop .hallBulk+.hallBulk {border-color:#ebb76a;background:radial-gradient(circle at 18% 30%,#ffbf3e3b,transparent 43%),linear-gradient(#76413d,#4b2540)}
+.shop .hallBulk img {width:40px;height:40px;filter:drop-shadow(0 2px 2px #250e2d)}
+.shop .hallBulk small {color:#a7f4ff;margin-top:1px;font-weight:700}
+.shop .hallHint {text-align:center}
+.shop .hallPack {
+  display:grid;gap:5px;overflow:hidden;
+  padding:7px 8px 8px;
+  border:1px solid #5379a4;border-radius:9px;
+  background:radial-gradient(ellipse 65% 75% at 32% 51%,#2f77aa6b,transparent 90%),linear-gradient(119deg,#213756,#13213c);
+  box-shadow:inset 0 0 0 2px #121b32;
+}
+.shop .hallTier,.shop .hallAmount,.shop .hallLoot,.shop .hallDaily,.shop .hallSummary {display:flex;align-items:center;gap:5px}
+.shop .hallTier {color:#dae9ff;justify-content:space-between}
+.shop .hallTier em {font-size:11px;color:#ffe49c;background:#63383a;padding:1px 5px;font-style:normal;border-radius:4px;border:1px solid #ca8559}
+.shop .hallAmount {justify-content:space-around;gap:0}
+.shop .hallLoot {color:inherit;font-size:14px;gap:4px;font-weight:800;white-space:nowrap}
+.shop .hallLoot img {width:20px;height:20px;filter:drop-shadow(0 1px 1px #0a0c20)}
+.shop .hallAmount .hallLoot:first-child {font-size:16px;color:#abe9ff}
+.shop .hallAmount .hallLoot:first-child img {width:30px;height:30px}
+.shop .hallTake {font-size:13px;display:block;background:linear-gradient(#317d9b,#1e587f);border:1px solid #67bcd8;color:#d7fbff;text-shadow:0 1px #112846;border-radius:5px;padding:3px}
+.shop .hallCard {padding:12px 9px}
+.shop .hallDaily {gap:10px;color:#d5f6ff;justify-content:flex-start}
+.shop .hallPerks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.shop .hallPerks span {display:block;padding:4px 0;font-size:12px;text-align:center;background:#27375a7d;border-radius:6px;color:#c8d8f6}
+.shop .hallPerks b {display:block;color:#9aefde;font-size:14px}
+.shop .hallList {display:grid;gap:5px}
+.shop .hallRow {background:#192641;border-color:#374a6c;justify-content:space-between;padding:8px}
+.shop .hallRow>div:first-child {min-width:56px}
+.shop .hallRow b {color:#ffdb76}
+.shop .hallRow .hallLoot {font-size:13px}
+.shop .hallRow>small {white-space:nowrap}
+.shop .hallReady {background:linear-gradient(125deg,#4c3653,#192b50);border-color:#e8aa60}
+.shop .hallReady>small {color:#ffde87}
+.shop .hallGear {display:flex;gap:5px;justify-content:flex-start;align-items:center;color:#ffde83}
+.shop .hallGear img {width:24px;height:24px}
+.shop.hallReward {gap:9px}
+.shop .hallRewardIcon {width:70px;height:70px;margin:auto;filter:drop-shadow(0 0 14px #ffc96169)}
+.shop .hallSummary,.shop.hallReward .hallGear {justify-content:center;flex-wrap:wrap;gap:9px}
+.shop.hallReward .hallGear img {width:34px;height:34px}
+.shop.hallReward .hallGear {background:#283355;border-radius:7px;padding:4px}
+.shop .hallSummary .hallLoot {font-size:15px;color:#fff8e3}
+.shop .hallSummary .hallLoot img {width:26px;height:26px}
+@container (max-width:365px){
+  .shop .hallCrown {width:42px;height:42px}
+  .shop .hallBanner,.shop .hallPromo,.shop .hallCard {gap:6px;padding:7px}
+  .shop .hallProgress strong {font-size:19px}
+  .shop .hallProgress small {font-size:11px}
+  .shop .hallGold,.shop .hallNavy {padding:4px 8px}
+  .shop .hallPromo b {font-size:13px}
+  .shop .hallAmount .hallLoot:first-child {font-size:14px}
+  .shop .hallAmount .hallLoot:first-child img {width:26px;height:26px}
+  .shop .hallBulk {gap:3px;font-size:13px}
+  .shop .hallBulk img {width:34px;height:34px}
+  .shop .hallDaily {gap:5px}
+  .shop .hallRow .hallLoot {font-size:12px;gap:2px}
+  .shop .hallRow .hallLoot img {width:17px;height:17px}
+}
+@container (max-width:317px){
+  .shop .hallProgress>div {flex-direction:column;gap:0}
+  .shop .hallPromo>img,.shop .hallCard>img {width:35px;height:35px}
+  .shop .hallTabs button {font-size:13px}
+  .shop .hallRow {gap:3px;padding:7px 5px}
+  .shop .hallBulk img {width:28px;height:28px}
+  .shop .hallTier em {font-size:10px}
+  .shop .hallAmount .hallLoot:first-child img {width:22px;height:22px}
+}
+.shop .hallBulk small+small {font-size:11px;color:#ffdfac;font-weight:600}
+.shop .hallGold,.shop .hallNavy {white-space:nowrap}
+.shop .hallSummary:empty {display:none}
+.shop .hallHint {text-wrap:pretty}
